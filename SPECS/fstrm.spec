@@ -3,13 +3,23 @@
 
 Name: fstrm
 Summary: Frame Streams implementation in C
-Version: 0.6.0
-Release: 3%{?dist}.1
+Version: 0.6.1
+Release: 2%{?dist}
 License: MIT
 URL: https://github.com/farsightsec/fstrm
 Source0: https://dl.farsightsecurity.com/dist/%{name}/%{name}-%{version}.tar.gz
+# Patches to libmy library
+# https://github.com/farsightsec/libmy/pull/4
+Patch1: fstrm-0.6.1-Fix-deadcode-and-check-return-code.patch
+Patch2: fstrm-0.6.1-Invalid-dereference.patch
+Patch3: fstrm-0.6.1-Possible-resource-leak-fix.patch
+Patch4: fstrm-0.6.1-Fix-CLANG_WARNING.patch
 BuildRequires: autoconf automake libtool
 BuildRequires: libevent-devel
+# Upstream repository without a single release
+# https://github.com/farsightsec/libmy
+# Always included as sources copy in farsightsec projects
+Provides: bundled(libmy)
 
 %description
 Frame Streams is a light weight, binary clean protocol that allows for the
@@ -52,7 +62,7 @@ The fstrm-doc package contains Doxygen generated API documentation for
 fstrm library.
 
 %prep
-%setup -q
+%autosetup -p1
 # regenerated build scripts to:
 # - remove RPATHs
 # - allow dynamic linking and execution of 'make check'
@@ -60,12 +70,12 @@ autoreconf -fi
 
 %build
 %configure --disable-static
-make %{?_smp_mflags}
+%make_build
 make html
 
 %install
 # install the library
-make install DESTDIR=%{buildroot}
+%make_install
 rm %{buildroot}%{_libdir}/libfstrm.la
 
 # install documentation
@@ -104,6 +114,12 @@ make check
 %doc %{_pkgdocdir}/html
 
 %changelog
+* Fri Apr 09 2021 Petr Menšík <pemensik@redhat.com> - 0.6.1-2
+- Apply coverity fixes also to bundled libmy
+
+* Thu Apr 08 2021 Petr Menšík <pemensik@redhat.com> - 0.6.1-1
+- Update to 0.6.1 (#1922510)
+
 * Wed Jan 06 2021 Petr Menšík <pemensik@redhat.com> - 0.6.0-3.1
 - Rebuild for gating
 
