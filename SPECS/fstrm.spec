@@ -4,7 +4,7 @@
 Name: fstrm
 Summary: Frame Streams implementation in C
 Version: 0.6.1
-Release: 2%{?dist}
+Release: 3%{?dist}
 License: MIT
 URL: https://github.com/farsightsec/fstrm
 Source0: https://dl.farsightsecurity.com/dist/%{name}/%{name}-%{version}.tar.gz
@@ -114,6 +114,9 @@ make check
 %doc %{_pkgdocdir}/html
 
 %changelog
+* Wed Jul 13 2022 Petr Menšík <pemensik@redhat.com> - 0.6.1-3
+- Distribute also fstrm-utils (#2039889)
+
 * Fri Apr 09 2021 Petr Menšík <pemensik@redhat.com> - 0.6.1-2
 - Apply coverity fixes also to bundled libmy
 
